@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoring Suhu</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+
+<body>
+    <div class="dashboard">
+        <h1>Monitoring Suhu Real-time</h1>
+        <div class="realtime-clock" id="realtimeClock"></div>
+
+        <div class="current-temperature">
+            <h2>Suhu Saat Ini: <span id="temperature">--</span> °C</h2>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="tempChart"></canvas>
+        </div>
+
+        <div class="api-keys-container">
+            <h2>Kelola Client</h2>
+            {% for client in clients %}
+            <div class="api-key-box">
+                <h3 contenteditable="true" id="desc-{{ client.id }}">{{ client.description }}</h3>
+                <p><strong>Client ID:</strong>
+                    <input type="text" value="{{ client.client_id }}" id="client-id-{{ client.id }}">
+                </p>
+                <div class="api-key-row">
+                    <input type="text" value="{{ client.api_key }}" readonly id="api-key-{{ client.id }}">
+                    <button class="copy-btn" onclick="copyToClipboard('{{ client.api_key }}')">
+                        Copy API Key
+                    </button>
+                </div>
+                <button data-client-id="{{ client.id }}" class="copy-btn update-btn">
+                    Update Client
+                </button>
+                <p class="api-instruction">
+                    Gunakan header: <code>X-API-KEY: {{ client.api_key }}</code>
+                </p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+
+</html>
